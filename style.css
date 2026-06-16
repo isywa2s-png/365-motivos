@@ -1,0 +1,325 @@
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(
+        -45deg,
+        #ff9ecf,
+        #ffb6d9,
+        #ffd6e8,
+        #ffc2de
+    );
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* FUNDO ANIMADO */
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* FOTO */
+
+.photo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.photo-container img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 6px solid white;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.15),
+        0 0 25px rgba(255,255,255,.6);
+
+    transition: .4s;
+}
+
+.photo-container img:hover {
+    transform: scale(1.05);
+}
+
+/* TITULOS */
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: white;
+    margin-bottom: 10px;
+
+    text-shadow: 0 3px 15px rgba(0,0,0,.15);
+}
+
+.subtitle {
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* CARDS */
+
+.counter-card,
+.reason-card,
+.special-letter,
+.progress-section {
+    background: rgba(255,255,255,.25);
+
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,.3);
+
+    border-radius: 25px;
+
+    padding: 25px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.08);
+}
+
+/* CONTADOR */
+
+.counter-card h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.days span {
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+}
+
+.days p {
+    color: white;
+}
+
+/* BOTÃO */
+
+#openReasonBtn {
+    border: none;
+    background: white;
+    color: #ff4d9d;
+
+    padding: 18px 35px;
+
+    border-radius: 50px;
+
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+    margin-bottom: 30px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.15);
+}
+
+#openReasonBtn:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+#openReasonBtn:active {
+    transform: scale(.97);
+}
+
+/* MOTIVO */
+
+.reason-card {
+    animation: fadeUp .5s ease;
+}
+
+.reason-card h2 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.reason-card p {
+    color: white;
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* CARTA */
+
+.special-letter h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.special-letter p {
+    color: white;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+/* PROGRESSO */
+
+.progress-section h3 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 25px;
+
+    background: rgba(255,255,255,.35);
+
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    margin-bottom: 10px;
+}
+
+#progressFill {
+    width: 0%;
+
+    height: 100%;
+
+    border-radius: 30px;
+
+    background: white;
+
+    transition: .8s;
+}
+
+#progressText {
+    color: white;
+}
+
+/* RODAPÉ */
+
+.footer-love {
+    margin-top: 30px;
+}
+
+.footer-love p {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.footer-love span {
+    color: white;
+    opacity: .9;
+}
+
+/* CORAÇÕES */
+
+.hearts-container {
+    position: fixed;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+
+    bottom: -50px;
+
+    color: rgba(255,255,255,.6);
+
+    animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* ANIMAÇÃO CARD */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVO */
+
+@media(max-width: 768px) {
+
+    .title {
+        font-size: 3rem;
+    }
+
+    .photo-container img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .days span {
+        font-size: 2.3rem;
+    }
+
+    #openReasonBtn {
+        width: 100%;
+    }
+}
